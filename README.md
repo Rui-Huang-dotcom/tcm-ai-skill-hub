@@ -1,32 +1,31 @@
 # TCM AI Skill Hub｜中医 AI 学习总入口
 
-> **一次安装，让 8 个公开中医 AI Skill 进入同一个学习入口：默认从全部来源智能合看，需要时再精确限定。**
+> **一次安装，让 7 个公开中医 AI Skill 进入同一个学习入口：默认从全部来源智能合看，需要时再精确限定。**
 
 很多中医 AI Skill 是按作者或单一任务拆开的。最容易让人困惑的是：有两个倪海厦相关项目，也有两个 TCM 相关项目；另有胡希恕、黄元御、吴鞠通、李可等不同医家的资料。它们并不冲突，只是资料用途不同；但用户没必要在每次提问前先研究该选哪一个。
 
-**TCM AI Skill Hub 的价值，是把全部已安装来源放进同一个候选资料池。** 用户先说学习问题，Hub 再从相关来源中选用资料、标注资料范围；不会为了“凑齐 8 个”而把无关来源强行写进答案，也不会把不同医家的观点混成一个结论。
+**TCM AI Skill Hub 的价值，是把全部已安装来源放进同一个候选资料池。** 用户先说学习问题，Hub 再从相关来源中选用资料、标注资料范围；不会为了“凑齐来源”而把无关来源强行写进答案，也不会把不同医家的观点混成一个结论。
 
 ## 默认模式：直接问，Hub 从全部来源智能合看
 
-这是大多数人唯一需要的用法。你不必写项目名、内部 ID，也不需要分辨两个倪海厦或两个 TCM。Hub 会先把全部已安装来源作为候选，再优先使用和问题真正相关的资料。
+这是大多数人唯一需要的用法。你不必写项目名、内部 ID，也不需要分辨两个倪海厦相关来源。Hub 会先把全部已安装来源作为候选，再优先使用和问题真正相关的资料。
 
 | 你直接怎么问 | Hub 默认优先关注什么 |
 |---|---|
-| `桂枝汤与麻黄汤有什么区别？` | 教材、经典、方证相关资料；只让有直接关系的来源进入答案 |
+| `桂枝汤与麻黄汤的学习重点是什么？` | 教材、经典、方证相关资料；只让有直接关系的来源进入答案 |
 | `请用倪海厦解释桂枝汤与麻黄汤。` | 优先关注倪海厦课程出处与体系学习；需要时再参考其他相关来源 |
-| `请用 TCM 帮我安排《伤寒论》三周学习计划。` | 优先关注教材/经典出处与系统学习资料 |
 | `按胡希恕体系解释方证差异。` | 优先使用胡希恕资料；不自动混入其他医家观点 |
 
 如果答案同时使用多类资料，Hub 应分开标注“教材/经典依据”“课程出处”“某医家体系观点”等，而不是写成没有来源边界的一段话。
 
 > **默认模式的原则：全部来源参与判断，只有相关来源进入答案。**
 
-## 想让 8 个来源逐一检查？加一句全量覆盖要求
+## 想让 7 个来源逐一检查？加一句全量覆盖要求
 
-通常不需要让八个来源都逐一出场。若你正在做学习综述、资料地图或多体系对照，只要在问题后面加一句：
+通常不需要让七个来源都逐一出场。若你正在做学习综述、资料地图或多体系对照，只要在问题后面加一句：
 
 ```text
-请把全部 8 个已安装来源逐一检查；有相关资料的分别说明，没有相关资料的明确写“不适用”。
+请把全部 7 个已安装来源逐一检查；有相关资料的分别说明，没有相关资料的明确写“不适用”。
 ```
 
 Hub 此时应先列出本次实际检查的来源和安装状态，再分别呈现教材/经典依据、课程资料、医家体系观点、可比较之处与不能直接合并之处。
@@ -55,10 +54,10 @@ Hub 此时应先列出本次实际检查的来源和安装状态，再分别呈�
 请安装并启用这个项目中的 TCM AI Skill Hub：
 https://github.com/Rui-Huang-dotcom/tcm-ai-skill-hub
 
-请按项目 README 安装 Hub 和全部 8 个公开来源项目。安装完成后，告诉我每个来源是否成功，并启用以下规则：
+请按项目 README 安装 Hub 和全部 7 个公开来源项目。安装完成后，告诉我每个来源是否成功，并启用以下规则：
 - 默认从全部已安装来源中判断哪些资料与问题相关；只让相关来源进入答案；
 - 我说“倪海厦”或“TCM”时，优先关注对应资料组，但仍不强行排除其他直接相关来源；
-- 我说“逐一检查全部来源”时，逐项列出 8 个来源的相关性、安装状态或“不适用”；
+- 我说“逐一检查全部来源”时，逐项列出 7 个来源的相关性、安装状态或“不适用”；
 - 我明确说“只查课程原话”“只按教材层”“只看胡希恕”等时，进入精确模式，只使用对应来源；
 - 不把不同来源的观点混成一个结论；关键结论尽量标出资料来源。
 ```
@@ -83,20 +82,19 @@ npx github:Rui-Huang-dotcom/tcm-ai-skill-hub install-all --agent claude-code --e
 
 把 `claude-code` 换成你的实际 Agent，例如 `cursor`、`codex`、`opencode` 或 `openclaw`。更详细的更新、状态文件和排错说明见 [`docs/INSTALL_ALL.md`](./docs/INSTALL_ALL.md)。
 
-## 已合并的 8 个公开来源项目
+## 已整合的 7 个公开来源项目
 
-| 编号 | 项目 | 在 Hub 中的作用 | 原始链接 |
+| 编号 | 项目 | 在 Hub 中的作用 | 用户 fork |
 |---:|---|---|---|
-| 01 | TCM.Skill | TCM 总入口中的教材、方剂、中药与经典检索 | [GitHub](https://github.com/YuanZHAO321/TCM.Skill) |
-| 02 | TCM AI Tutor | TCM 总入口中的经典系统学习、复习与医案训练 | [GitHub](https://github.com/William84132/tcm-ai-tutor) |
-| 03 | nihaisha-nishi-tcm | 倪海厦总入口中的课程原话、截图与 PDF 出处检索 | [GitHub](https://github.com/JuneYaooo/nihaisha-nishi-tcm) |
-| 04 | 倪海厦 Skill | 倪海厦总入口中的六经、方证与课程体系学习 | [GitHub](https://github.com/jangviktor-web/nihaixia) |
-| 05 | 胡希恕 Skill | 六经八纲与方证比较 | [GitHub](https://github.com/jangviktor-web/huxishu) |
-| 06 | 黄元御 Skill | 一气周流与气机升降学习 | [GitHub](https://github.com/jangviktor-web/huangyuanyu) |
-| 07 | 吴鞠通 Skill | 温病、三焦辨证与卫气营血学习 | [GitHub](https://github.com/jangviktor-web/wujutong) |
-| 08 | 李可 Skill | 进阶医案与理论研究 | [GitHub](https://github.com/jangviktor-web/likeskill) |
+| 01 | TCM.Skill | TCM 总入口中的教材、方剂、中药与经典检索 | [用户 fork](https://github.com/Rui-Huang-dotcom/TCM.Skill) |
+| 02 | nihaisha-nishi-tcm | 倪海厦总入口中的课程原话、截图与 PDF 出处检索 | [用户 fork](https://github.com/Rui-Huang-dotcom/nihaisha-nishi-tcm) |
+| 03 | 倪海厦 Skill | 倪海厦总入口中的六经、方证与课程体系学习 | [用户 fork](https://github.com/Rui-Huang-dotcom/nihaixia) |
+| 04 | 胡希恕 Skill | 六经八纲与方证比较 | [用户 fork](https://github.com/Rui-Huang-dotcom/huxishu) |
+| 05 | 黄元御 Skill | 一气周流与气机升降学习 | [用户 fork](https://github.com/Rui-Huang-dotcom/huangyuanyu) |
+| 06 | 吴鞠通 Skill | 温病、三焦辨证与卫气营血学习 | [用户 fork](https://github.com/Rui-Huang-dotcom/wujutong) |
+| 07 | 李可 Skill | 进阶医案与理论研究 | [用户 fork](https://github.com/Rui-Huang-dotcom/likeskill) |
 
-所有项目均从原作者公开地址安装或链接。本 Hub 提供的是统一入口、自动路由与提问协议，**不复制或镜像第三方资料**。
+7 个来源项目通过用户账号下的公开 fork 地址安装；fork 保留原项目归属、许可证和上游关系。本 Hub 提供的是统一入口、自动路由与提问协议，**不复制或镜像第三方资料**。
 
 ## 回答质量与使用边界
 

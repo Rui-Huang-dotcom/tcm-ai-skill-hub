@@ -15,7 +15,7 @@ function usage() {
   console.log(`
 TCM AI Skill Hub 一键安装器
 
-用途：一次执行，将总 Hub 与八个公开来源项目分别克隆到本地，并安装到指定 Agent。
+用途：一次执行，将总 Hub 与七个公开来源项目分别克隆到本地，并安装到指定 Agent。
 默认只预演，不会下载或修改任何文件。
 
 用法：
@@ -36,14 +36,14 @@ TCM AI Skill Hub 一键安装器
   --target <path>     来源项目的本地保存目录；默认 ~/.tcm-ai-skill-hub。
   --execute           执行克隆与安装；未提供时仅预演。
   --update            本地已有来源时执行 git pull --ff-only，再重新安装。
-  --skip-hub          不安装总 Hub，只安装八个来源项目。
+  --skip-hub          不安装总 Hub，只安装七个来源项目。
   --help              显示帮助。
 
 重要说明：
   - 本工具不会把第三方项目内容打包进 TCM AI Skill Hub 仓库。
-  - 资料会从各原作者公开 GitHub 地址直接克隆到你的电脑。
+  - 资料会从用户账号下的 fork GitHub 地址直接克隆到你的电脑。
   - 你应先阅读各原项目的 README、许可证与使用边界；本工具不绕过原作者设置。
-  - 安装完成后，请在 Agent 中先加载/启用已安装的 Skill，再使用“倪海厦”“TCM”等总入口提问。
+  - 安装完成后，请在 Agent 中先加载/启用已安装的 Skill，再使用总入口直接提问；需要时再指定医家或体系。
 `);
 }
 

@@ -32,7 +32,7 @@ scope: 学习、资料检索、文献阅读、课程复习、医案研究
 
 ## 安装范围与自动路由
 
-本 Hub 可以单独安装，也可以通过一键安装器与全部 8 个来源一起安装。只有当相应来源已在当前 Agent 中安装、加载或由用户提供时，才能调用其资料。若用户只安装了 Hub，本 Skill 仍能识别“倪海厦”“TCM”等任务意图并给出原始链接与安装提示，但不能假装已经阅读来源项目。
+本 Hub 可以单独安装，也可以通过一键安装器与全部 7 个来源一起安装。只有当相应来源已在当前 Agent 中安装、加载或由用户提供时，才能调用其资料。若用户只安装了 Hub，本 Skill 仍能识别“倪海厦”“TCM”等任务意图并给出原始链接与安装提示，但不能假装已经阅读来源项目。
 
 对于希望一次完成全部安装的用户，优先指向本仓库的 [`docs/INSTALL_ALL.md`](./docs/INSTALL_ALL.md) 和 `install-all` 命令；安装完成后，自动路由才具备完整资料基础。
 
@@ -42,25 +42,24 @@ scope: 学习、资料检索、文献阅读、课程复习、医案研究
 
 | 代码 | 来源项目 | 使用定位 | 原始地址 |
 |---|---|---|---|
-| `textbook-classics` | TCM.Skill | 查教材、方剂、中药、经典与知识整理 | https://github.com/YuanZHAO321/TCM.Skill |
-| `classic-tutor` | TCM AI Tutor | 系统学习经典、学习路径、医案训练、多视角学习 | https://github.com/William84132/tcm-ai-tutor |
-| `nihaisha-source` | nihaisha-nishi-tcm | 查询倪海厦课程原话、截图、PDF 位置与课次 | https://github.com/JuneYaooo/nihaisha-nishi-tcm |
-| `nihaisha-framework` | 倪海厦 Skill | 学习倪海厦体系中的六经、方证与辨证框架 | https://github.com/jangviktor-web/nihaixia |
-| `huxishu` | 胡希恕 Skill | 学习六经八纲与方证比较 | https://github.com/jangviktor-web/huxishu |
-| `huangyuanyu` | 黄元御 Skill | 学习一气周流与气机升降 | https://github.com/jangviktor-web/huangyuanyu |
-| `wujutong` | 吴鞠通 Skill | 学习温病、三焦辨证与卫气营血 | https://github.com/jangviktor-web/wujutong |
-| `like-case-study` | 李可 Skill | 进阶医案与理论研究 | https://github.com/jangviktor-web/likeskill |
+| `textbook-classics` | TCM.Skill | 查教材、方剂、中药、经典与知识整理 | https://github.com/Rui-Huang-dotcom/TCM.Skill |
+| `nihaisha-source` | nihaisha-nishi-tcm | 查询倪海厦课程原话、截图、PDF 位置与课次 | https://github.com/Rui-Huang-dotcom/nihaisha-nishi-tcm |
+| `nihaisha-framework` | 倪海厦 Skill | 学习倪海厦体系中的六经、方证与辨证框架 | https://github.com/Rui-Huang-dotcom/nihaixia |
+| `huxishu` | 胡希恕 Skill | 学习六经八纲与方证比较 | https://github.com/Rui-Huang-dotcom/huxishu |
+| `huangyuanyu` | 黄元御 Skill | 学习一气周流与气机升降 | https://github.com/Rui-Huang-dotcom/huangyuanyu |
+| `wujutong` | 吴鞠通 Skill | 学习温病、三焦辨证与卫气营血 | https://github.com/Rui-Huang-dotcom/wujutong |
+| `like-case-study` | 李可 Skill | 进阶医案与理论研究 | https://github.com/Rui-Huang-dotcom/likeskill |
 
 ## 默认智能合看与精确限定
 
-默认情况下，所有**已安装且已加载**的来源都是候选资料池。Hub 先判断用户的问题与哪些来源有关，只让相关来源进入答案；不为“凑齐 8 个”而强行输出无关项目，也不把不同医家的观点混成一段没有来源边界的结论。
+默认情况下，所有**已安装且已加载**的来源都是候选资料池。Hub 先判断用户的问题与哪些来源有关，只让相关来源进入答案；不为“凑齐来源”而强行输出无关项目，也不把不同医家的观点混成一段没有来源边界的结论。
 
-以下两个名称是**优先资料组提示**，不是必须二选一的项目名：
+以下名称是**优先资料组提示**，不是必须记忆的项目名：
 
 | 用户说的名称 | 默认优先关注的来源 | 默认判断规则 |
 |---|---|---|
 | `倪海厦` | `nihaisha-source` + `nihaisha-framework` | 找原话、课次、截图或 PDF 时优先课程出处；解释六经、方证或理论框架时优先体系学习；其他来源只有直接相关时才进入答案 |
-| `TCM` | `textbook-classics` + `classic-tutor` | 查概念、方剂、条文、教材或出处时优先教材经典检索；做学习计划、章节训练或复盘时优先系统学习；其他来源只有直接相关时才进入答案 |
+| `TCM` | `textbook-classics` | 查教材、概念、方剂、条文或经典出处时优先教材与经典资料 |
 
 用户无需记住内部代码或完整项目名。只有当用户主动写出“只查课程原话”“只按教材层”“只做学习计划”“只按某体系”等限制时，才进入精确限定。
 
@@ -73,7 +72,6 @@ scope: 学习、资料检索、文献阅读、课程复习、医案研究
 | 请求信号 | 首选来源 | 路由方式 |
 |---|---|---|
 | 教材、概念、方剂、中药、经典出处 | `textbook-classics` | 优先限于教材或经典层，要求章节/条文出处 |
-| 系统学习计划、章节练习、经典复盘 | `classic-tutor` | 组织学习路径与复盘题，不伪造原项目资料 |
 | “原话在哪”“第几课”“截图/PDF 页码” | `nihaisha-source` | 只做课程出处检索，不替代课程体系学习 |
 | 倪海厦六经、方证、课程框架 | `nihaisha-framework` | 明确标为课程体系观点 |
 | 胡希恕、胡老、六经八纲、方证对应 | `huxishu` | 明确标为胡希恕体系观点 |
@@ -91,12 +89,11 @@ scope: 学习、资料检索、文献阅读、课程复习、医案研究
 - “倪海厦 + 原话/哪一课/截图/PDF”：优先 `nihaisha-source`；其他来源只有直接相关时才补充。
 - “倪海厦 + 六经/方证/怎么看/理论框架”：优先 `nihaisha-framework`；其他来源只有直接相关时才补充。
 - “TCM + 概念/方剂/条文/教材/出处”：优先 `textbook-classics`。
-- “TCM + 学习计划/章节练习/复盘”：优先 `classic-tutor`。
 - “胡希恕/黄元御/吴鞠通/李可”等明确医家名：优先对应医家来源；不自动混入其他体系。
 
-若用户明确写出“请逐一检查全部来源”“请按 8 个来源做学习综述”“所有已安装来源都要列出”等全量覆盖要求，必须：
+若用户明确写出“请逐一检查全部来源”“请按 7 个来源做学习综述”“所有已安装来源都要列出”等全量覆盖要求，必须：
 
-1. 列出 8 个来源的安装/加载状态；
+1. 列出 7 个来源的安装/加载状态；
 2. 逐项判断是否与问题相关；
 3. 有相关资料的分别说明，未加载或无直接资料的明确写“未加载”或“不适用”；
 4. 不为满足逐项列表而编造内容；
@@ -109,7 +106,6 @@ scope: 学习、资料检索、文献阅读、课程复习、医案研究
 | “只查倪海厦课程原话、课次、截图、PDF 页码” | `nihaisha-source` |
 | “只按倪海厦体系解释” | `nihaisha-framework` |
 | “TCM 只用教材层和经典原文” | `textbook-classics` |
-| “TCM 只做学习计划、章节训练或复盘” | `classic-tutor` |
 | “只按胡希恕 / 黄元御 / 吴鞠通 / 李可” | 对应医家来源 |
 
 无论默认、全量覆盖或精确模式，都必须检查实际来源是否已加载。来源未加载时，明确说明“当前未加载对应资料”，给出原始链接和安装提示；不能因为用户使用了总入口名称，就假装已经读到来源内容。
